@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>PARKER LOCK</title>
 <style>
@@ -34,8 +35,8 @@ input[type=text]:focus{border-color:#e23636}
 .boltbtn.open{box-shadow:0 0 0 3px #2ecc71,0 0 46px rgba(46,204,113,.5),inset 0 2px 12px rgba(255,255,255,.06)}
 .boltbtn:disabled{cursor:default}
 .pad{width:52%;height:52%}
-.shackle{transition:transform .45s cubic-bezier(.5,-0.3,.3,1.4);transform-origin:50% 30%}
-.open .shackle{transform:translateY(-16%) rotate(-14deg)}
+.shackle{transition:transform .45s cubic-bezier(.5,-0.3,.3,1.4);transform-box:fill-box;transform-origin:50% 30%}
+.open .shackle{transform:translateY(-20px)}
 .state{margin-top:20px;font-size:22px;font-weight:900;letter-spacing:5px}
 .state.locked{color:#ff5b5b;text-shadow:0 0 14px rgba(226,54,54,.7)}
 .state.open{color:#4cff9d;text-shadow:0 0 14px rgba(46,204,113,.6)}
