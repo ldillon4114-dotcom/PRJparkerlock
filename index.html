@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>PARKER LOCK</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#0a0e17;color:#e8eaf0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;overflow-x:hidden;user-select:none}
+.web{position:fixed;top:-40px;right:-40px;width:220px;height:220px;opacity:.16;pointer-events:none;z-index:0}
+.web2{position:fixed;bottom:-60px;left:-60px;width:260px;height:260px;opacity:.10;pointer-events:none;z-index:0;transform:rotate(180deg)}
+header{text-align:center;padding:26px 16px 8px;z-index:1}
+h1{font-size:34px;letter-spacing:6px;font-weight:800;background:linear-gradient(180deg,#ff4a4a,#c01f1f);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.sub{font-size:11px;letter-spacing:3px;color:#8b93a7;margin-top:4px;text-transform:uppercase}
+.modes{display:flex;gap:10px;margin:18px 0 6px;z-index:1}
+.chip{padding:9px 20px;border-radius:999px;border:1px solid #2a3245;background:#101627;color:#9aa3b8;font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:.2s}
+.chip.on{background:linear-gradient(180deg,#e23636,#b02020);border-color:#ff6b6b;color:#fff;box-shadow:0 0 18px rgba(226,54,54,.45)}
+.panel{background:#101627;border:1px solid #232c42;border-radius:16px;padding:14px 16px;margin:10px 16px 0;width:min(92vw,420px);z-index:1}
+.panel h3{font-size:11px;letter-spacing:2px;color:#8b93a7;margin-bottom:10px}
+.btn{display:inline-block;padding:10px 18px;border-radius:12px;border:none;font-size:14px;font-weight:800;letter-spacing:1px;color:#fff;cursor:pointer;transition:.15s}
+.btn.red{background:linear-gradient(180deg,#e23636,#a51d1d)}
+.btn.red:active{transform:scale(.96)}
+.btn.gray{background:#243050}
+.btn:disabled{opacity:.4;cursor:default}
+.connline{font-size:12px;color:#9aa3b8;margin-top:8px;min-height:16px}
+.row{display:flex;gap:8px;align-items:center}
+input[type=text]{flex:1;padding:11px 12px;border-radius:10px;border:1px solid #2a3245;background:#0b101e;color:#e8eaf0;font-size:14px;outline:none}
+input[type=text]:focus{border-color:#e23636}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 0 6px;z-index:1}
+.boltbtn{position:relative;width:min(64vw,240px);height:min(64vw,240px);border-radius:50%;border:none;cursor:pointer;background:radial-gradient(circle at 32% 28%,#1c2438,#0d1220 70%);box-shadow:0 0 0 3px #232c42,0 14px 40px rgba(0,0,0,.6),inset 0 2px 12px rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;transition:box-shadow .3s}
+.boltbtn:active{transform:scale(.97)}
+.boltbtn.locked{box-shadow:0 0 0 3px #e23636,0 0 46px rgba(226,54,54,.55),inset 0 2px 12px rgba(255,255,255,.06)}
+.boltbtn.open{box-shadow:0 0 0 3px #2ecc71,0 0 46px rgba(46,204,113,.5),inset 0 2px 12px rgba(255,255,255,.06)}
+.boltbtn:disabled{cursor:default}
+.pad{width:52%;height:52%}
+.shackle{transition:transform .45s cubic-bezier(.5,-0.3,.3,1.4);transform-origin:50% 30%}
+.open .shackle{transform:translateY(-16%) rotate(-14deg)}
+.state{margin-top:20px;font-size:22px;font-weight:900;letter-spacing:5px}
+.state.locked{color:#ff5b5b;text-shadow:0 0 14px rgba(226,54,54,.7)}
+.state.open{color:#4cff9d;text-shadow:0 0 14px rgba(46,204,113,.6)}
+.state.none{color:#7d879e;font-size:15px;letter-spacing:2px}
+.log{font-size:12px;color:#8b93a7;margin-top:10px;min-height:16px;text-align:center}
+footer{padding:16px 18px 22px;font-size:11px;color:#6d7690;text-align:center;line-height:1.7;z-index:1}
+footer b{color:#aeb6ca}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+body.shaking .stage{animation:shake .3s}
+</style>
+</head>
+<body>
+<svg class="web" viewBox="0 0 100 100"><g stroke="#8fa3c8" stroke-width="1" fill="none"><path d="M50 50 50 0M50 50 85 15M50 50 100 50M50 50 85 85M50 50 50 100M50 50 15 85M50 50 0 50M50 50 15 15"/><circle cx="50" cy="50" r="12"/><circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="48"/></g></svg>
+<svg class="web web2" viewBox="0 0 100 100"><g stroke="#8fa3c8" stroke-width="1" fill="none"><path d="M50 50 50 0M50 50 85 15M50 50 100 50M50 50 85 85M50 50 50 100M50 50 15 85M50 50 0 50M50 50 15 15"/><circle cx="50" cy="50" r="12"/><circle cx="50" cy="50" r="24"/><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="48"/></g></svg>
+<header>
+  <h1>PARKER LOCK</h1>
+  <div class="sub">the amazing spider-man door build</div>
+</header>
+<div class="modes">
+  <div class="chip" id="chipBle" onclick="setMode('ble')">BLUETOOTH</div>
+  <div class="chip" id="chipWifi" onclick="setMode('wifi')">WI-FI</div>
+</div>
+<div class="panel" id="panBle">
+  <h3>BLUETOOTH PAIRING</h3>
+  <div class="row">
+    <button class="btn red" id="btnBle" onclick="bleConnect()">PAIR WITH LOCK</button>
+    <button class="btn gray" id="btnBleOff" onclick="bleDrop()" style="display:none">DROP</button>
+  </div>
+  <div class="connline" id="bleStat">web bluetooth works in chrome (android, mac, pc). iphone safari can't do bluetooth.</div>
+</div>
+<div class="panel" id="panWifi">
+  <h3>WI-FI ADDRESS</h3>
+  <div class="row">
+    <input type="text" id="ipIn" placeholder="door unit ip, e.g. 192.168.1.42" autocomplete="off">
+    <button class="btn red" onclick="saveIp()">SAVE</button>
+  </div>
+  <div class="connline" id="wifiStat">type the ip shown in the arduino serial monitor, then save once.</div>
+</div>
+<div class="stage">
+  <button class="boltbtn none" id="bolt" onclick="tap()" disabled>
+    <svg class="pad" viewBox="0 0 100 120">
+      <path class="shackle" id="shk" d="M30 52 V34 a20 20 0 0 1 40 0 V52" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
+      <rect x="18" y="52" width="64" height="56" rx="10" fill="currentColor"/>
+      <circle cx="50" cy="72" r="8" fill="#0a0e17"/>
+      <rect x="46.5" y="72" width="7" height="22" rx="3.5" fill="#0a0e17"/>
+    </svg>
+  </button>
+  <div class="state none" id="st">TAP PAIR OR SAVE AN IP</div>
+  <div class="log" id="log"></div>
+</div>
+<footer>
+  <b>chrome on android / mac / pc</b> can pair over bluetooth &middot; <b>any phone on the same wifi</b> uses the address mode &middot; the desk toggle always works
+</footer>
+<script>
+const SVC='19b10000-e8f2-537e-4f6c-d104768a1214';
+const CMD='19b10001-e8f2-537e-4f6c-d104768a1214';
+const STA='19b10002-e8f2-537e-4f6c-d104768a1214';
+let mode=localStorage.pl_mode||'ble';
+let ip=localStorage.pl_ip||'';
+let locked=null,busy=false;
+let bleDev=null,cmdChar=null,stateChar=null,bleOn=false;
+const $=id=>document.getElementById(id);
+const LOCAL=/^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)||location.hostname==='parkerlock.local';
+function base(){ if(LOCAL) return ''; return ip?('http://'+ip):''; }
+function setMode(m){
+  mode=m;localStorage.pl_mode=m;
+  $('chipBle').classList.toggle('on',m==='ble');
+  $('chipWifi').classList.toggle('on',m==='wifi');
+  $('panBle').style.display=m==='ble'?'':'none';
+  $('panWifi').style.display=m==='wifi'?'':'none';
+  if(m==='wifi'&&ip){ refresh(); } else if(m==='wifi'){ $('st').textContent='SAVE AN IP FIRST'; $('st').className='state none'; }
+  if(m==='ble'&&!bleOn){ $('st').textContent='NOT PAIRED'; $('st').className='state none'; }
+}
+function saveIp(){
+  ip=$('ipIn').value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+  localStorage.pl_ip=ip;
+  $('wifiStat').textContent=ip?('saved: '+ip):'cleared';
+  refresh();
+}
+function setLocked(l,announce){
+  locked=l;
+  const b=$('bolt'),s=$('st');
+  b.classList.toggle('locked',l);b.classList.toggle('open',!l);b.classList.remove('none');
+  b.querySelector('.pad').style.color=l?'#ff5b5b':'#4cff9d';
+  s.textContent=l?'LOCKED':'UNLOCKED';
+  s.className='state '+(l?'locked':'open');
+  b.disabled=false;
+  if(announce){ clunk(); document.body.classList.add('shaking'); setTimeout(()=>document.body.classList.remove('shaking'),320); }
+}
+function log(t){ $('log').textContent=t; }
+async function refresh(){
+  if(mode!=='wifi'||!ip&&!LOCAL) return;
+  try{ const r=await fetch(base()+'/status'); const t=(await r.text()).trim(); setLocked(t==='L',false); }
+  catch(e){ $('st').textContent='CAN\'T REACH THE LOCK'; $('st').className='state none'; $('bolt').disabled=true; }
+}
+async function tap(){
+  if(busy||locked===null) return;
+  busy=true;
+  const want=!locked;
+  servoWhir();
+  setLocked(want,false);
+  let ok=false;
+  try{
+    if(mode==='ble'&&bleOn){
+      await cmdChar.writeValue(new Uint8Array([want?76:85])); // 'L' / 'U'
+      ok=true;
+    }else if(mode==='wifi'){
+      const r=await fetch(base()+(want?'/lock':'/unlock'));
+      ok=(await r.text()).trim()==='OK';
+    }
+  }catch(e){ ok=false; }
+  if(!ok){ setLocked(!want,false); log('command failed - check the connection'); }
+  else{
+    setTimeout(async()=>{ if(mode==='wifi'){ try{const r=await fetch(base()+'/status'); setLocked((await r.text()).trim()==='L',false);}catch(e){} } },700);
+  }
+  busy=false;
+}
+async function bleConnect(){
+  if(!navigator.bluetooth){ $('bleStat').textContent='this browser has no web bluetooth. use chrome on android, mac or pc - or switch to wi-fi mode.'; return; }
+  try{
+    $('bleStat').textContent='choose "Parker Lock" when it appears...';
+    bleDev=await navigator.bluetooth.requestDevice({filters:[{services:[SVC]}],optionalServices:[SVC]});
+    $('bleStat').textContent='pairing with '+bleDev.name+'...';
+    const server=await bleDev.gatt.connect();
+    const svc=await server.getPrimaryService(SVC);
+    cmdChar=await svc.getCharacteristic(CMD);
+    stateChar=await svc.getCharacteristic(STA);
+    await stateChar.startNotifications();
+    stateChar.addEventListener('characteristicvaluechanged',e=>setLocked(e.target.value.getUint8(0)===76,true));
+    const v=await stateChar.readValue();
+    bleOn=true;
+    $('btnBle').style.display='none';$('btnBleOff').style.display='';
+    $('bleStat').textContent='paired: '+bleDev.name;
+    bleDev.addEventListener('gattserverdisconnected',()=>{ bleOn=false; locked=null; $('btnBle').style.display='';$('btnBleOff').style.display='none'; $('bleStat').textContent='disconnected - pair again'; $('st').textContent='NOT PAIRED'; $('st').className='state none'; $('bolt').disabled=true; });
+    setLocked(v.getUint8(0)===76,false);
+  }catch(e){
+    bleOn=false; locked=null;
+    $('bleStat').textContent='pairing cancelled or failed';
+    $('st').textContent='NOT PAIRED'; $('st').className='state none'; $('bolt').disabled=true;
+  }
+}
+function bleDrop(){
+  if(bleDev&&bleDev.gatt.connected){ bleDev.gatt.disconnect(); }
+}
+let AC;
+function ac(){ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended')AC.resume(); return AC; }
+function servoWhir(){
+  try{
+    const c=ac(),t=c.currentTime,d=0.55;
+    const o=c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(72,t);o.frequency.linearRampToValueAtTime(112,t+d);
+    const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.05,t+0.05);g.gain.setValueAtTime(0.05,t+d-0.08);g.gain.linearRampToValueAtTime(0,t+d);
+    const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=700;
+    o.connect(f);f.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d);
+    const nb=c.createBuffer(1,c.sampleRate*d,c.sampleRate),ch=nb.getChannelData(0);
+    for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*0.5;
+    const ns=c.createBufferSource();ns.buffer=nb;
+    const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(500,t);bp.frequency.linearRampToValueAtTime(1200,t+d);bp.Q.value=8;
+    const ng=c.createGain();ng.gain.value=0.12;
+    ns.connect(bp);bp.connect(ng);ng.connect(c.destination);ns.start(t);
+  }catch(e){}
+}
+function clunk(){
+  try{
+    const c=ac(),t=c.currentTime;
+    const o=c.createOscillator();o.type='sine';o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(45,t+0.12);
+    const g=c.createGain();g.gain.setValueAtTime(0.5,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.25);
+    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.3);
+    const nb=c.createBuffer(1,c.sampleRate*0.06,c.sampleRate),ch=nb.getChannelData(0);
+    for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/ch.length,2);
+    const ns=c.createBufferSource();ns.buffer=nb;
+    const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=1800;
+    const ng=c.createGain();ng.gain.value=0.25;
+    ns.connect(hp);hp.connect(ng);ng.connect(c.destination);ns.start(t);
+  }catch(e){}
+}
+$('ipIn').value=ip;
+if(LOCAL){ mode='wifi'; $('wifiStat').textContent='you are on the lock\'s own page - commands go straight to it.'; }
+if(!navigator.bluetooth){ $('bleStat').textContent='this browser has no web bluetooth. use chrome on android, mac or pc - or switch to wi-fi mode.'; }
+setMode(mode);
+if(mode==='ble'&&locked===null){ $('st').textContent='NOT PAIRED'; }
+</script>
+</body>
+</html>
