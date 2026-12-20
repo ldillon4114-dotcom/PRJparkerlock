@@ -57,6 +57,7 @@ body.shaking .stage{animation:shake .3s}
 <div class="modes">
   <div class="chip" id="chipBle" onclick="setMode('ble')">BLUETOOTH</div>
   <div class="chip" id="chipWifi" onclick="setMode('wifi')">WI-FI</div>
+  <div class="chip" id="chipDemo" onclick="setMode('demo')">DEMO</div>
 </div>
 <div class="panel" id="panBle">
   <h3>BLUETOOTH PAIRING</h3>
@@ -87,13 +88,13 @@ body.shaking .stage{animation:shake .3s}
   <div class="log" id="log"></div>
 </div>
 <footer>
-  <b>chrome on android / mac / pc</b> can pair over bluetooth &middot; <b>any phone on the same wifi</b> uses the address mode &middot; the desk toggle always works
+  <b>chrome on android / mac / pc</b> can pair over bluetooth &middot; <b>any phone on the same wifi</b> uses the address mode &middot; the desk toggle always works &middot; <b>demo</b> lets you feel it before the hardware exists
 </footer>
 <script>
 const SVC='19b10000-e8f2-537e-4f6c-d104768a1214';
 const CMD='19b10001-e8f2-537e-4f6c-d104768a1214';
 const STA='19b10002-e8f2-537e-4f6c-d104768a1214';
-let mode=localStorage.pl_mode||'ble';
+let mode=localStorage.pl_mode||'demo';
 let ip=localStorage.pl_ip||'';
 let locked=null,busy=false;
 let bleDev=null,cmdChar=null,stateChar=null,bleOn=false;
@@ -102,8 +103,16 @@ const LOCAL=/^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostnam
 function base(){ if(LOCAL) return ''; return ip?('http://'+ip):''; }
 function setMode(m){
   mode=m;localStorage.pl_mode=m;
+  if(m==='demo'){
+    $('panBle').style.display='none';
+    $('panWifi').style.display='none';
+    locked=false;setLocked(false,false);
+    log('demo mode: no lock attached yet - tap it, it acts exactly like the real one will');
+    return;
+  }
   $('chipBle').classList.toggle('on',m==='ble');
   $('chipWifi').classList.toggle('on',m==='wifi');
+  $('chipDemo').classList.toggle('on',m==='demo');
   $('panBle').style.display=m==='ble'?'':'none';
   $('panWifi').style.display=m==='wifi'?'':'none';
   if(m==='wifi'&&ip){ refresh(); } else if(m==='wifi'){ $('st').textContent='SAVE AN IP FIRST'; $('st').className='state none'; }
@@ -132,6 +141,12 @@ async function refresh(){
   catch(e){ $('st').textContent='CAN\'T REACH THE LOCK'; $('st').className='state none'; $('bolt').disabled=true; }
 }
 async function tap(){
+  if(mode==='demo'){
+    if(busy) return; busy=true;
+    servoWhir();
+    setTimeout(()=>{ setLocked(!locked,true); busy=false; },560);
+    return;
+  }
   if(busy||locked===null) return;
   busy=true;
   const want=!locked;
@@ -215,7 +230,6 @@ $('ipIn').value=ip;
 if(LOCAL){ mode='wifi'; $('wifiStat').textContent='you are on the lock\'s own page - commands go straight to it.'; }
 if(!navigator.bluetooth){ $('bleStat').textContent='this browser has no web bluetooth. use chrome on android, mac or pc - or switch to wi-fi mode.'; }
 setMode(mode);
-if(mode==='ble'&&locked===null){ $('st').textContent='NOT PAIRED'; }
 </script>
 </body>
 </html>

@@ -42,6 +42,9 @@ Three pieces:
 
 ## Using it
 
+**Demo first**: open the app and tap DEMO - it acts exactly like the real lock (servo whir,
+bolt clunk, shake) so you can feel it before any hardware exists.
+
 - **Desk toggle**: flick to lock or unlock. LED solid = linked to the lock,
   double blink = command sent, fast blinks = could not reach it.
 - **Phone over WiFi**: open `http://THE_IP_FROM_SERIAL` on any phone on the same
