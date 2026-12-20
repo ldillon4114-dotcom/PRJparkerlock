@@ -34,7 +34,7 @@ input[type=text]:focus{border-color:#e23636}
 .boltbtn.locked{box-shadow:0 0 0 3px #e23636,0 0 46px rgba(226,54,54,.55),inset 0 2px 12px rgba(255,255,255,.06)}
 .boltbtn.open{box-shadow:0 0 0 3px #2ecc71,0 0 46px rgba(46,204,113,.5),inset 0 2px 12px rgba(255,255,255,.06)}
 .boltbtn:disabled{cursor:default}
-.pad{width:52%;height:52%}
+.pad{width:52%;height:58%}
 .shackle{transition:transform .45s cubic-bezier(.5,-0.3,.3,1.4);transform-box:fill-box;transform-origin:50% 30%}
 .open .shackle{transform:translateY(-20px)}
 .state{margin-top:20px;font-size:22px;font-weight:900;letter-spacing:5px}
@@ -78,11 +78,11 @@ body.shaking .stage{animation:shake .3s}
 </div>
 <div class="stage">
   <button class="boltbtn none" id="bolt" onclick="tap()" disabled>
-    <svg class="pad" viewBox="0 0 100 120">
-      <path class="shackle" id="shk" d="M30 52 V34 a20 20 0 0 1 40 0 V52" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
-      <rect x="18" y="52" width="64" height="56" rx="10" fill="currentColor"/>
-      <circle cx="50" cy="72" r="8" fill="#0a0e17"/>
-      <rect x="46.5" y="72" width="7" height="22" rx="3.5" fill="#0a0e17"/>
+    <svg class="pad" viewBox="0 0 100 140">
+      <path class="shackle" id="shk" d="M30 80 V62 a20 20 0 0 1 40 0 V80" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
+      <rect x="18" y="80" width="64" height="56" rx="10" fill="currentColor"/>
+      <circle cx="50" cy="100" r="8" fill="#0a0e17"/>
+      <rect x="46.5" y="100" width="7" height="22" rx="3.5" fill="#0a0e17"/>
     </svg>
   </button>
   <div class="state none" id="st">TAP PAIR OR SAVE AN IP</div>
